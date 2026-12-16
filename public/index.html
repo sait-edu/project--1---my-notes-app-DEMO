@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Notes — BEFP #2</title>
+    <link rel="stylesheet" href="/styles.css" />
+</head>
+
+<body>
+    <main class="card">
+        <header class="card-header">
+            <h1>My Notes</h1>
+            <span id="note-count" class="count-pill">0 notes</span>
+        </header>
+
+        <form id="note-form" class="note-form">
+            <input id="note-input" type="text" placeholder="Add a new note..." autocomplete="off" required />
+            <label class="done-toggle">
+                <input id="note-done" type="checkbox" />
+                <span>Done</span>
+            </label>
+            <button type="submit" class="btn-primary">Add Note</button>
+        </form>
+
+        <ul id="note-list" class="note-list"></ul>
+
+        <footer id="status-bar" class="status-bar">
+            Waiting for backend...
+        </footer>
+    </main>
+
+    <!-- Edit Modal (PUT /notes/:id — replaces both title & done) -->
+    <div id="edit-modal" class="modal-backdrop hidden">
+        <form id="edit-form" class="modal-card">
+            <h2>Edit Full Note <span class="method-badge">PUT</span></h2>
+            <input id="edit-title" type="text" placeholder="Note title" required />
+            <label class="done-toggle">
+                <input id="edit-done" type="checkbox" />
+                <span>Done</span>
+            </label>
+            <div class="modal-actions">
+                <button type="button" id="edit-cancel" class="btn-secondary">Cancel</button>
+                <button type="submit" class="btn-primary">Save (PUT)</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+
+</html>
